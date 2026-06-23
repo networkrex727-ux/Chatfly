@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html lang="en" class="light">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>ChatFly</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Poppins', 'sans-serif'],
+            },
+            colors: {
+              primary: '#0A84FF',
+              secondary: '#25D366',
+            },
+          },
+        },
+      }
+    </script>
+<style>
+  /* Prevent blue highlight on tap for mobile */
+  * { -webkit-tap-highlight-color: transparent; }
+  /* Smooth scrolling but prevent bounce on body */
+  body { 
+    margin: 0;
+    padding: 0;
+    overscroll-behavior-y: none;
+    touch-action: pan-x pan-y;
+    overflow: hidden;
+    height: 100dvh;
+    width: 100vw;
+  }
+  #root {
+    height: 100%;
+    width: 100%;
+  }
+  .scrollbar-hide::-webkit-scrollbar { display: none; }
+  .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+</style>
+
+</head>
+  <body class="bg-white dark:bg-zinc-950 antialiased">
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "name": "ChatFly",
+  "description": "ChatFly is an all-in-one communication app that lets users chat, make calls, and share media securely. It combines a clean, modern design with the power of AI-driven conversations.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

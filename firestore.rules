@@ -1,0 +1,27 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Helper checks
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    // Allow authenticated users to manage their profiles, chat threads, and statuses
+    match /users/{userId} {
+      allow read, write: if isSignedIn();
+    }
+
+    match /conversations/{conversationId} {
+      allow read, write: if isSignedIn();
+      
+      match /messages/{messageId} {
+        allow read, write: if isSignedIn();
+      }
+    }
+
+    match /statuses/{statusId} {
+      allow read, write: if isSignedIn();
+    }
+  }
+}
